@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AequiPulse | Clinical HRV Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(252, 252, 253, 0.95), rgba(252, 252, 253, 0.8)), 
+                              url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover; background-position: center;
+        }
+
+        /* Floating Animation for the Hero Logo */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-logo { animation: float 5s ease-in-out infinite; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Ensuring Logo Clarity */
+        .logo-spotlight {
+            filter: drop-shadow(0 10px 15px rgba(59, 130, 246, 0.2));
+            max-width: 280px;
+        }
+    </style>
+</head>
+<body class="bg-[#fcfcfd] text-slate-900">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 px-10 py-4 flex justify-between items-center">
+        <img src="logo.png" alt="AequiPulse" class="h-12 w-auto object-contain hover:scale-110 transition-transform">
+        <div class="hidden md:flex gap-10 text-xs font-black uppercase tracking-widest text-slate-400">
+            <a href="#home" class="hover:text-blue-600 transition-colors">Vision</a>
+            <a href="#tech" class="hover:text-blue-600 transition-colors">Technology</a>
+            <a href="#team" class="hover:text-blue-600 transition-colors">Team</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-bg min-h-screen flex flex-col items-center justify-center px-6 text-center">
+        <div class="float-logo mb-8">
+            <img src="logo.png" alt="AequiPulse Logo" class="logo-spotlight">
+        </div>
+
+        <div class="reveal max-w-4xl active">
+            <h1 class="text-6xl md:text-7xl font-black text-slate-900 leading-tight tracking-tighter">
+                Engineering <br> <span class="text-blue-600">Autonomic Health.</span>
+            </h1>
+            <p class="mt-8 text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Bridging the gap between low-cost sensors and clinical-grade diagnostics in Nepal.
+            </p>
+            <div class="mt-12 flex gap-4 justify-center">
+                <a href="#team" class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-blue-100 hover:bg-blue-700 transition-all">
+                    Meet the Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 rounded-[2.5rem]">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 font-bold">01</div>
+                <h3 class="text-xl font-bold mb-3">Edge Processing</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Processing 500Hz binary streams locally on Raspberry Pi with Pan-Tompkins detection.</p>
+            </div>
+            </div>
+    </section>
+
+    <section id="team" class="py-32 px-6 bg-slate-900 text-white rounded-[4rem] mx-4 mb-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center">
+                <h2 class="text-4xl md:text-5xl font-black mb-6">The Minds Behind AequiPulse</h2>
+                <p class="text-slate-400">Engineering a healthier future for the frontline.</p>
+            </div>
+
+            <div class="flex flex-wrap md:flex-nowrap justify-center gap-8">
+                <div class="reveal flex-1 min-w-[300px] glass-card bg-slate-800/50 p-6 rounded-[3rem] border-slate-700">
+                    <div class="aspect-square rounded-[2rem] overflow-hidden mb-6 border border-slate-700">
+                        <img src="Shubham.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <h4 class="text-2xl font-bold">Shubham Bhandari</h4>
+                    <p class="text-blue-400 text-sm font-bold uppercase tracking-widest mt-1">Lead Developer</p>
+                </div>
+
+                <div class="reveal flex-1 min-w-[300px] glass-card bg-slate-800/50 p-6 rounded-[3rem] border-slate-700">
+                    <div class="aspect-square rounded-[2rem] overflow-hidden mb-6 border border-slate-700">
+                        <img src="Krishna.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <h4 class="text-2xl font-bold">Krishna Parajuli</h4>
+                    <p class="text-emerald-400 text-sm font-bold uppercase tracking-widest mt-1">Hardware Engineer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center">
+        <img src="logo.png" class="h-10 mx-auto opacity-20 grayscale mb-6">
+        <p class="text-slate-400 text-[10px] font-black uppercase tracking-[0.5em]">&copy; 2026 AequiPulse &bull; Dhulikhel</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal, .glass-card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
